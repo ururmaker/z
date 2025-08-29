@@ -1,0 +1,7 @@
+command = "ffmpeg -loop 1 -i 1920x1080.jpg -i Audio/{} -filter_complex \"[0:v]drawbox=x=0:y=0:w=1920:h=1080:color=black@0.95:t=fill,drawbox=x=0:y=880:w=1920:h=200:color=black@0.8:t=fill,ass=Text/{}/sub.ass\" -c:a copy 1920x1922/{}.mp4".format(file, file[:-4], file[:-4])
+
+ffmpeg -loop 1 -i 1920x1080.jpg -i Audio/1.m4b -filter_complex "[0:v]drawbox=x=0:y=0:w=1920:h=1080:color=black@0.95:t=fill,drawbox=x=0:y=880:w=1920:h=200:color=black@0.8:t=fill,ass=Text/1/sub.ass" -c:a copy 1920x1922/1.mp4
+
+file.write("Style: English,Roboto Black,24,&H00FFFFFF,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,8,20,20,80,1\n")
+file.write("Style: Chinese,Noto Sans SC Black,24,&H00FFFFFF,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0.5,0,1,0,0,8,20,20,80,1\n")
+file.write("Style: Word,Roboto Black,27,&H0000C8FC,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,20,20,10,1\n")
